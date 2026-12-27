@@ -1,0 +1,8 @@
+# Aegisstatic runs out-of-the-box with ZERO mandatory dependencies.
+# Install these recommended packages to enable VirusTotal's Rust YARA-X engine
+# and enhanced malformed-PE/resource parsing:
+yara-x>=0.14.0
+pefile>=2024.8.26
+
+# Optional fallback if yara-x wheels are unavailable on an older platform:
+# yara-python>=4.5.0
