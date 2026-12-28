@@ -69,20 +69,20 @@ class AegisstaticGUI(tk.Tk):
         style.configure("TFrame", background="#0b1120")
         style.configure("TLabel", background="#0b1120", foreground="#e2e8f0", font=("Segoe UI", 10))
         style.configure("Title.TLabel", background="#0b1120", foreground="#f8fafc", font=("Segoe UI", 17, "bold"))
-        style.configure("Subtitle.TLabel", background="#0b1120", foreground="#38bdf8", font=("Segoe UI", 9, "bold"))
+        style.configure("Subtitle.TLabel", background="#0b1120", foreground="#f59e0b", font=("Segoe UI", 9, "bold"))
         style.configure("Muted.TLabel", background="#0b1120", foreground="#94a3b8", font=("Segoe UI", 9))
-        style.configure("Stage.TLabel", background="#0b1120", foreground="#38bdf8", font=("Consolas", 9))
+        style.configure("Stage.TLabel", background="#0b1120", foreground="#f59e0b", font=("Consolas", 9))
         style.configure("TButton", font=("Segoe UI", 10, "bold"), padding=6)
         style.configure("TNotebook", background="#0b1120", borderwidth=0)
         style.configure("TNotebook.Tab", background="#111827", foreground="#cbd5e1", padding=(12, 6))
-        style.map("TNotebook.Tab", background=[("selected", "#0284c7")], foreground=[("selected", "#ffffff")])
+        style.map("TNotebook.Tab", background=[("selected", "#d97706")], foreground=[("selected", "#ffffff")])
         style.configure(
             "Aegis.Horizontal.TProgressbar",
             troughcolor="#111827",
-            background="#38bdf8",
+            background="#f59e0b",
             bordercolor="#1e293b",
-            lightcolor="#7dd3fc",
-            darkcolor="#0284c7",
+            lightcolor="#fcd34d",
+            darkcolor="#d97706",
             thickness=10,
         )
         style.configure(
@@ -93,7 +93,7 @@ class AegisstaticGUI(tk.Tk):
             rowheight=26,
             font=("Consolas", 9),
         )
-        style.configure("Treeview.Heading", background="#1e293b", foreground="#38bdf8", font=("Segoe UI", 9, "bold"))
+        style.configure("Treeview.Heading", background="#1e293b", foreground="#f59e0b", font=("Segoe UI", 9, "bold"))
 
     def _make_scrolled_tree(self, parent: ttk.Notebook, columns: list) -> ttk.Treeview:
         frame = ttk.Frame(parent)
@@ -148,7 +148,7 @@ class AegisstaticGUI(tk.Tk):
             textvariable=self.path_var,
             bg="#111827",
             fg="#f8fafc",
-            insertbackground="#38bdf8",
+            insertbackground="#f59e0b",
             relief="flat",
             font=("Consolas", 10),
         )
@@ -207,7 +207,7 @@ class AegisstaticGUI(tk.Tk):
         self.verdict_lbl.pack(side="left")
 
         self.sig_pill = tk.Label(
-            row1, text="", bg="#111827", fg="#38bdf8", font=("Segoe UI", 10, "bold"), padx=12, anchor="w"
+            row1, text="", bg="#111827", fg="#f59e0b", font=("Segoe UI", 10, "bold"), padx=12, anchor="w"
         )
         self.sig_pill.pack(side="left", fill="x", expand=True)
 
@@ -306,8 +306,8 @@ class AegisstaticGUI(tk.Tk):
 
     def _clear_results_for_scan(self, target_path: Path) -> None:
         size_mb = target_path.stat().st_size / (1024 * 1024)
-        self.verdict_lbl.configure(text="ANALYZING...", bg="#0284c7")
-        self.sig_pill.configure(text=f"Scanning {target_path.name} ({size_mb:.2f} MB)...", fg="#38bdf8")
+        self.verdict_lbl.configure(text="ANALYZING...", bg="#d97706")
+        self.sig_pill.configure(text=f"Scanning {target_path.name} ({size_mb:.2f} MB)...", fg="#f59e0b")
         self.arch_pill.configure(text="")
         self.meta_lbl.configure(text="Streaming hashes, inspecting PE structure, verifying signatures & YARA-X rules...")
         self.summary_txt.delete("1.0", "end")

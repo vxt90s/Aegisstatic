@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-38bdf8?style=flat-square" alt="Version 1.0.0" />
-  <img src="https://img.shields.io/badge/platform-Windows%20x64-0284c7?style=flat-square" alt="Windows x64" />
+  <img src="https://img.shields.io/badge/version-1.0.0-f59e0b?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/platform-Windows%20x64-d97706?style=flat-square" alt="Windows x64" />
   <img src="https://img.shields.io/badge/python-3.9%2B-3776ab?style=flat-square" alt="Python 3.9+" />
-  <img src="https://img.shields.io/badge/engine-YARA--X%20%2B%20PE%20Heuristics-0ea5e9?style=flat-square" alt="YARA-X Engine" />
+  <img src="https://img.shields.io/badge/engine-YARA--X%20%2B%20PE%20Heuristics-ea580c?style=flat-square" alt="YARA-X Engine" />
 </p>
 
 ---
@@ -34,7 +34,7 @@ Unlike naive scanners that false-positive on official Microsoft apps, drivers, o
 | **Permissive PE & Entropy Engine** | Dual backend (`pefile` + built-in zero-dependency permissive PE32/PE32+ parser) recovers malformed headers instead of crashing. Uses OS memory-mapped I/O (`mmap`), chunked 1 MB streaming hashes, and section-aware sliding-window entropy so 600+ MB installers scan in seconds while ignoring compressed `.rsrc`/CAB overlays. |
 | **MITRE ATT&CK Behavior Chains** | Never penalizes standalone CRT/Win32 APIs (`VirtualAlloc`, `IsDebuggerPresent`, `LoadLibraryW`). Scores only correlated attack chains: Remote Process Injection (`T1055.001`), Process Hollowing (`T1055.012`), Minimal-Import Packed Loaders (`T1027.002`), AMSI/ETW Bypass (`T1562.001`), LSASS Dumping (`T1003.001`), Ransomware (`T1486`), Global Hook Keylogging (`T1056.001`), and Run-Key Persistence (`T1547.001`). |
 | **Smart ASCII & UTF-16LE IOC Filter** | Extracts ASCII and Windows Unicode strings while excluding the PKCS#7 certificate table (preventing ASN.1 DER CA URL bleed). Flags destructive commands (`vssadmin delete shadows`, Defender tampering, hidden PowerShell), Discord/Telegram webhooks, `.onion` addresses, and raw public-IP C2 URLs while filtering benign OS/CA domains. |
-| **Desktop GUI, CLI & Reports** | Dark-mode Light-Blue V Tkinter desktop app with live stage progress bar and elapsed timer, folder-capable CLI, standalone HTML reports, JSON export, and optional hash-only MalwareBazaar / VirusTotal lookups (**your file is never uploaded**). |
+| **Desktop GUI, CLI & Reports** | Dark-mode Tkinter desktop app with Aegis branding with live stage progress bar and elapsed timer, folder-capable CLI, standalone HTML reports, JSON export, and optional hash-only MalwareBazaar / VirusTotal lookups (**your file is never uploaded**). |
 
 ---
 
@@ -136,7 +136,7 @@ python -m unittest discover -s tests -v
 Aegisstatic/
 ├── .github/workflows/
 │   └── build-windows.yml    # Automated Windows x64 CI + GitHub Release .exe builder
-├── aegis_gui.py             # Light-Blue V Tkinter desktop app
+├── aegis_gui.py             # Dark-mode Tkinter desktop app
 ├── aegis_cli.py             # Command-line scanner (file or folder)
 ├── build_exe.py             # PyInstaller builder (Aegisstatic.exe + CLI + portable zip)
 ├── build-windows.ps1        # Local Windows x64 build script
